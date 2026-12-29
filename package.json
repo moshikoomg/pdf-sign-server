@@ -1,0 +1,1 @@
+{"description":"Personal link + tracking backend for the PDF signing app","engines":{"node":">=18"},"main":"server.js","name":"pdf-sign-server","private":true,"scripts":{"start":"node server.js","test":"bash test.sh"},"version":"1.0.0"}
