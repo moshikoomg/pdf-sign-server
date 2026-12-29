@@ -19,6 +19,7 @@ https://moshikoomg.github.io/pdf-sign/ את מה שחסר לה:
 | מעקב שולח | `GET /api/forms/:id/status` + כותרת `X-Owner-Token` | `{status, color, sideA:"מלא", sideB:"בטיפול/מלא", message, can_download}` |
 | הורדה | `GET /api/forms/:id/download` + `X-Owner-Token` | PDF חתום (או pack JSON אם לא נשלח PDF) |
 | שליחה למייל | `POST /api/forms/:id/email` + `X-Owner-Token`, גוף `{to}` | `{ok:true}` (דורש `RESEND_API_KEY`) |
+| קישור להרבה אנשים | `POST /api/forms` עם `mode:"many"` | תבנית + קישור אחד; כל פתיחה יוצרת עותק ילד נפרד (`GET` מחזיר את `id` הילד ו־`templateId`), השלמת ילד לא נוגעת באחרים, ו־`status` של התבנית מחזיר `children` + `summary` |
 
 `pack` הוא בדיוק אובייקט ה־pack של האפליקציה:
 `{app:"vrk-pdf", version:2, name, docId, pdfBase64, fields, confirmed, meta}`.
